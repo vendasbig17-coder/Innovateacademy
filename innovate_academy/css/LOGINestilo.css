@@ -1,0 +1,198 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background-color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.login-box {
+  display: flex;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  width: 820px;
+  height: 440px;
+}
+
+/* LADO ESQUERDO */
+.left-side {
+  flex: 1;
+  background-color: #003B99;
+  color: #fff;
+  padding: 40px 35px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-right: 1px solid #e6e6e6;
+}
+
+.left-side h2 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 25px;
+}
+
+.social-login {
+  display: flex;
+  gap: 25px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.social-login img {
+  width: 42px;
+  height: 42px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.social-login img:hover {
+  transform: scale(1.1);
+}
+
+.subtitle {
+  font-size: 14px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+input {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 20px;
+  outline: none;
+  font-size: 14px;
+}
+
+.forgot {
+  color: #fff;
+  font-size: 13px;
+  text-align: right;
+  text-decoration: none;
+}
+
+.btn {
+  background-color: #fff;
+  color: #003B99;
+  font-weight: 600;
+  border: none;
+  border-radius: 20px;
+  padding: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background-color: #43A7FF;
+  color: #fff;
+}
+
+/* LADO DIREITO */
+.right-side {
+  flex: 1;
+  padding: 50px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: #003B99;
+  border-left: 1px solid #e6e6e6;
+}
+
+.right-side h2 {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.right-side .small {
+  font-size: 14px;
+  color: #444;
+  margin-bottom: 20px;
+}
+
+.textos {
+  font-size: 14px;
+  color: #003B99;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.btn-outline {
+  background-color: #003B99;
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  border-radius: 20px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: 0.3s;
+  align-self: flex-start;
+}
+
+.btn-outline:hover {
+  background-color: #43A7FF;
+}
+
+/* =========================================
+   RESPONSIVIDADE (MOBILE)
+   ========================================= */
+@media (max-width: 850px) {
+  body {
+    height: auto;
+    padding: 20px 0;
+  }
+
+  .login-box {
+    flex-direction: column;
+    width: 90%;
+    height: auto;
+    max-width: 450px;
+  }
+
+  .left-side {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid #e6e6e6;
+    padding: 30px 20px;
+    align-items: center;
+    text-align: center;
+  }
+
+  .left-side h2 {
+    font-size: 20px;
+  }
+
+  .right-side {
+    width: 100%;
+    border-left: none;
+    padding: 30px 25px;
+  }
+
+  .btn-outline {
+    align-self: center;
+    width: 100%;
+  }
+}

@@ -1,0 +1,456 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    flex-direction: column;
+    background-color: #f4f7fa;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Cabeçalho (Header) */
+.cabecalho-principal {
+    background-color: #f4f7fa;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e0e0e0;
+    width: 100%;
+    flex-shrink: 0;
+
+    position: relative;
+    z-index: 1001;
+}
+
+/* botão do menu lateral */
+.botao-menu {
+    display: block;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 1100;
+    padding: 5px;
+}
+
+.botao-menu img {
+    width: 28px;
+    height: 28px;
+}
+
+.cabecalho-usuario {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 500;
+    color: #333;
+    margin-left: 0;
+    white-space: nowrap;
+}
+
+.avatar-usuario {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.cabecalho-acoes {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.icone-notificacao {
+    position: relative;
+    cursor: pointer;
+}
+
+.icone-notificacao img.icone-notifica {
+    height: 30px;
+}
+
+
+.badge-notificacao {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #ef4444;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 600;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+}
+
+.botao-exportar {
+    background-color: #22c55e;
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    white-space: nowrap;
+}
+
+.botao-exportar:hover {
+    background-color: #16a34a;
+}
+
+.container-principal {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+
+/* Estilos do Menu Lateral */
+
+.menu-lateral {
+    width: 260px;
+    background-color: #247CE0;
+    color: #fff;
+
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+    transition: transform 0.3s ease-in-out, width 0.3s ease;
+    overflow-y: auto;
+    flex-shrink: 0;
+    overflow-x: hidden;
+}
+
+.menu-lista {
+    list-style: none;
+    margin-top: 20px;
+}
+
+.menu-lista li {
+    margin-bottom: 5px;
+}
+
+.menu-lista a {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 15px;
+    text-decoration: none;
+    color: #a7b5c7;
+    padding: 14px 20px;
+
+    font-weight: 500;
+    transition: 0.2s ease;
+    font-size: 0.95rem;
+}
+
+.menu-lista a span {
+    white-space: nowrap;
+    opacity: 1;
+    transition: opacity 0.2s ease;
+}
+
+.menu-lista a img.menu-icone {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+    flex-shrink: 0;
+}
+
+.menu-lista a:hover {
+    background-color: #4997EA;
+    color: #fff;
+}
+
+
+.menu-lista a.ativo {
+    background-color: #4997EA;
+    color: #fff;
+}
+
+
+/* Main da Página */
+.conteudo-principal {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    transition: margin-left 0.3s ease;
+}
+
+.area-conteudo {
+    flex: 1;
+    overflow-y: auto;
+    padding: 30px;
+}
+
+.filtros-cabecalho {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+
+    margin-bottom: 25px;
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 20px 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.label-filtro-cabecalho {
+    font-weight: 500;
+    color: #555;
+    font-size: 0.9rem;
+}
+
+.filtros-cabecalho-inputs {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: left;
+    width: 100%;
+    gap: 15px;
+}
+
+.btn-filtrar {
+    background-color: #247CE0;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 14px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.btn-filtrar:hover {
+    background-color: #1a66c4;
+}
+
+#turma {
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 0.9rem;
+}
+
+.turma-ativa {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #114E8D;
+}
+
+.grid-dashboard {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 24px;
+}
+
+/* Estilo base de todos os cartões */
+.cartao {
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    min-height: 150px;
+}
+
+.cartao h3 {
+    font-size: 1.1rem;
+    color: #555;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+/* Cartões KPI (linha 1) */
+.cartao-kpi {
+    text-align: center;
+    padding: 30px 24px;
+    border: 3px solid #247CE0;
+}
+
+.cartao-kpi h3 {
+    font-size: 1rem;
+}
+
+.dado-kpi {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #114E8D;
+    display: block;
+    margin-top: 10px;
+}
+
+/* REGRAS DE EXPANSÃO */
+
+/* Desktop */
+.cartao-kpi {
+    grid-column: span 4;
+}
+
+.cartao-desempenho,
+.cartao-frequencia-geral {
+    grid-column: span 6;
+    min-height: 300px;
+}
+
+.cartao-lista-alunos {
+    grid-column: span 12;
+    min-height: 250px;
+}
+
+/* LAYOUT DESKTOP (RECOLHIDO) */
+
+@media (min-width: 769px) {
+
+    .menu-lateral.aberto {
+        width: 80px;
+    }
+
+    .menu-lateral.aberto .menu-lista a {
+        justify-content: center;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .menu-lateral.aberto .menu-lista a img.menu-icone {
+        margin-right: 0;
+    }
+
+    .menu-lateral.aberto .menu-lista a span {
+        opacity: 0;
+        width: 0;
+        overflow: hidden;
+    }
+}
+
+/* RESPONSIVO (TABLET) */
+
+@media (max-width: 1024px) {
+    .grid-dashboard {
+        grid-template-columns: repeat(6, 1fr);
+    }
+
+    .cartao-kpi {
+        grid-column: span 3;
+    }
+
+    .cartao-kpi:last-of-type {
+        grid-column: span 6;
+    }
+
+    .cartao-desempenho,
+    .cartao-frequencia-geral {
+        grid-column: span 6;
+    }
+
+    .cartao-lista-alunos {
+        grid-column: span 6;
+    }
+
+    .cabecalho-usuario span {
+        font-size: 0.9rem;
+    }
+
+    .botao-exportar {
+        padding: 8px 12px;
+        font-size: 0.8rem;
+    }
+}
+
+/* RESPONSIVO (CELULAR) */
+
+@media (max-width: 768px) {
+    body {
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    .container-principal {
+        display: block;
+        flex: 1;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .cabecalho-usuario span {
+        display: none;
+    }
+
+    .menu-lateral {
+        position: fixed;
+        left: 0;
+
+        top: 70px;
+
+        height: calc(100vh - 70px);
+
+        width: 260px;
+
+        transform: translateX(-100%);
+
+        transition: transform 0.3s ease-in-out;
+
+        z-index: 1000;
+
+        max-height: none;
+    }
+
+    /* LÓGICAS SLIDE-IN (JS) */
+
+    .menu-lateral.aberto {
+        transform: translateX(0);
+        width: 260px;
+    }
+
+    .menu-lateral .menu-lista a span {
+        opacity: 1;
+        width: auto;
+        overflow: visible;
+    }
+
+    .menu-lateral .menu-lista a {
+        justify-content: flex-start;
+        padding-left: 20px;
+    }
+
+    .menu-lateral .menu-lista {
+        margin-top: 20px;
+    }
+
+    .filtros-cabecalho {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+
+        background-color: #fff;
+        border-radius: 12px;
+        padding: 20px 24px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .grid-dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .cartao-kpi,
+    .cartao-desempenho,
+    .cartao-frequencia-geral,
+    .cartao-lista-alunos {
+        grid-column: span 1;
+    }
+}

@@ -1,0 +1,98 @@
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(to bottom, #dcefff, #0072ff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  text-align: center;
+}
+
+.logo img {
+  width: 80px;
+}
+
+.logo h1 {
+  color: #004aad;
+  font-size: 28px;
+  font-weight: 700;
+  margin: 10px 0 30px;
+}
+
+.logo span {
+  color: #1a75ff;
+}
+
+.login-box {
+  background: #fff;
+  border-radius: 20px;
+  padding: 40px 50px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+  width: 350px;
+  margin: 0 auto;
+  border: 3px solid #004aad;
+}
+
+.login-box h2 {
+  color: #004aad;
+  font-size: 22px;
+  margin-bottom: 25px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+input {
+  padding: 10px;
+  border: 2px solid #004aad;
+  border-radius: 10px;
+  outline: none;
+  font-size: 14px;
+}
+
+input:focus {
+  border-color: #43A7FF;
+}
+
+button {
+  background-color: #004aad;
+  color: white;
+  border: none;
+  padding: 10px 0;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: #43A7FF;
+}
+
+.problemas {
+  margin-top: 20px;
+}
+
+.problemas a {
+  text-decoration: none;
+  color: #004aad;
+  font-size: 13px;
+}
+
+.problemas a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 400px) {
+  .login-box {
+    width: 90%;
+    padding: 30px 20px;
+  }
+}

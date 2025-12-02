@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro | InnovateAcademy</title>
+    <link rel="stylesheet" href="css/cadastro.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1><span>Cadastro</span> <strong>InnovateAcademy</strong></h1>
+
+        <div id="box-erro" class="mensagem-erro-cadastro" style="display: none;"></div>
+
+        <form class="cadastro-box" action="php/cadastroALUNO.php" method="POST">
+
+            <div class="coluna esquerda">
+                <input type="text" name="nome" placeholder="Nome completo" required>
+
+                <div class="datanasc">
+                    <label>Data de nascimento:</label>
+                    <input type="text" name="nascimento" id="dataNasc" placeholder="DD/MM/AAAA" maxlength="10" required>
+                </div>
+
+                <input type="text" name="instituicao" placeholder="Ex: ESCOLA CLARICE LISPECTOR" required>
+
+                <input type="text" name="matricula" id="matricula" placeholder="Número de matrícula (8 dígitos)"
+                    maxlength="8" inputmode="numeric" pattern="\d{8}" title="Digite exatamente 8 números" required>
+
+                <label for="nome_turma_input" class="label-select-turma">Qual sua turma?</label>
+                <input type="text" name="nome_turma_texto" id="nome_turma_input" placeholder="Ex: TURMA A"
+                    style="text-transform: uppercase;" oninput="this.value = this.value.toUpperCase()" required>
+
+                <input type="tel" name="celular" id="celular" placeholder="(11) 99999-5678" maxlength="15"
+                    inputmode="tel" required>
+            </div>
+
+            <div class="coluna direita">
+                <input type="email" name="email" placeholder="Email" required>
+                <input type="password" name="senha" placeholder="Senha*" required>
+                <input type="password" name="confirmar" placeholder="Confirme sua senha*" required>
+                <div class="regras">
+                    <ul>
+                        <li>Sua senha deve conter:</li>
+                        <li>• Pelo menos 8 caracteres</li>
+                        <li>• 1 letra maiúscula e minúscula</li>
+                        <li>• 1 caractere especial</li>
+                    </ul>
+                </div>
+            </div>
+
+            <button type="submit" class="btn">Criar conta</button>
+
+        </form>
+    </div>
+
+    <script src="js/mascaras.js"></script>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+
+        const mensagemErro = urlParams.get('erro');
+
+        if (mensagemErro) {
+            const boxErro = document.getElementById('box-erro');
+            boxErro.innerText = decodeURIComponent(mensagemErro).replace(/\+/g, ' ');
+            boxErro.style.display = 'block';
+
+            window.history.replaceState({}, document.title, window.location.pathname);
+        }
+    </script>
+
+</body>
+
+</html>

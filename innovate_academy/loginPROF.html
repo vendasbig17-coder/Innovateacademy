@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Professor - Innovate Academy</title>
+    <link rel="stylesheet" href="css/logingrupo.css">
+
+    <style>
+        .mensagem-erro {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="logo">
+            <h1>Innovate <span>Academy</span></h1>
+        </div>
+
+        <div class="login-box">
+            <h2>Olá, Grupo escolar.</h2>
+
+            <form method="POST" action="php/loginPROF.php">
+
+                <div id="box-erro" class="mensagem-erro" style="display: none;"></div>
+
+                <input type="text" name="email" placeholder="Email ou número de cadastro" required>
+                <input type="password" name="senha" placeholder="Senha" required>
+                <button type="submit">Entrar</button>
+            </form>
+
+            <p class="problemas"><a href="#">Problemas com o login?</a></p>
+        </div>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const erro = urlParams.get('erro');
+
+        if (erro) {
+            const box = document.getElementById('box-erro');
+            box.innerText = decodeURIComponent(erro).replace(/\+/g, ' ');
+            box.style.display = 'block';
+
+            window.history.replaceState({}, document.title, window.location.pathname);
+        }
+    </script>
+</body>
+
+</html>
